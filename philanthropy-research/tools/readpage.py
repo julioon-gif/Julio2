@@ -3,7 +3,7 @@
 import sys, subprocess, re, html, tempfile, os
 url=sys.argv[1]; kws=[k.lower() for k in sys.argv[2:]]
 with tempfile.NamedTemporaryFile(delete=False) as f: path=f.name
-r=subprocess.run(["curl","-sL","-m","40","-A","Mozilla/5.0 (Windows NT 10.0; Win64; x64)","-o",path,"-w","%{http_code} %{content_type}",url],capture_output=True,text=True)
+r=subprocess.run(["curl","-sL","--compressed","-m","40","-A","Mozilla/5.0 (Windows NT 10.0; Win64; x64)","-o",path,"-w","%{http_code} %{content_type}",url],capture_output=True,text=True)
 print("HTTP",r.stdout)
 data=open(path,'rb').read()
 if data[:4]==b'%PDF':
